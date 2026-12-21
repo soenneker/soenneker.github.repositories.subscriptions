@@ -27,9 +27,8 @@ public sealed class GitHubRepositoriesSubscriptionsUtil : IGitHubRepositoriesSub
     {
         try
         {
-            if (_logger.IsEnabled(LogLevel.Debug))
-                _logger.LogDebug("Getting subscription status for repository {Owner}/{Repo}", owner, repo);
-            
+            GitHubRepositoriesSubscriptionsLog.Get(_logger, owner, repo, null);
+
             GitHubOpenApiClient client = await _gitHubClientUtil.Get(cancellationToken).NoSync();
             return await client.Repos[owner][repo].Subscription.GetAsync(cancellationToken: cancellationToken).NoSync();
         }
@@ -44,8 +43,7 @@ public sealed class GitHubRepositoriesSubscriptionsUtil : IGitHubRepositoriesSub
     {
         try
         {
-            if (_logger.IsEnabled(LogLevel.Debug))
-                _logger.LogDebug("Subscribing to repository {Owner}/{Repo}", owner, repo);
+            GitHubRepositoriesSubscriptionsLog.Subscribe(_logger, owner, repo, null);
 
             var requestBody = new ActivitySetRepoSubscriptionRequest
             {
@@ -70,8 +68,7 @@ public sealed class GitHubRepositoriesSubscriptionsUtil : IGitHubRepositoriesSub
     {
         try
         {
-            if (_logger.IsEnabled(LogLevel.Debug))
-                _logger.LogDebug("Unsubscribing from repository {Owner}/{Repo}", owner, repo);
+            GitHubRepositoriesSubscriptionsLog.Unsubscribe(_logger, owner, repo, null);
 
             GitHubOpenApiClient client = await _gitHubClientUtil.Get(cancellationToken).NoSync();
             await client.Repos[owner][repo].Subscription.DeleteAsync(cancellationToken: cancellationToken).NoSync();
